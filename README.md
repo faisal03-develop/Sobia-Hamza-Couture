@@ -6,7 +6,7 @@ A static site with no build step. Open `index.html` in a browser.
 index.html                 page markup
 assets/css/styles.css      all styles
 assets/js/data.js          content: coats, opening stage, handwork, wedding days, WhatsApp number
-assets/js/main.js          behaviour
+assets/js/main.js          behaviour (touch gestures are marked "touch")
 assets/images/coats/<coat>/
   front, close-up, back    every coat
   stage, stage-lit, swatch coats on the opening stage (HERO)

@@ -94,7 +94,6 @@ dialog form,#list{padding:28px}dialog h2{font-size:34px;padding-right:44px}.x{po
 #list ul{list-style:none;margin:18px 0 0;padding:0}#list li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #0002}#list li img{width:52px;height:64px;object-fit:cover;object-position:50% 20%}#list li button{min-height:44px;text-decoration:underline}
 
 @media(max-width:1020px){
- #lamp{display:none}
  nav a{display:none}header{padding-block:12px}
  #hero{height:auto}#scene{position:relative;height:47svh;min-height:330px;z-index:0}#scene img{width:100%;object-fit:cover;object-position:79% 0}.stand{height:auto;display:flex;flex-direction:column}
  #swatch{order:-1;padding:14px 0 4px;gap:14px;justify-content:space-between}#sw{gap:6px}#sw button{width:40px;height:48px}#sw [aria-pressed=true]{transform:none}#on{flex:1}#on b{font-size:19px}#on button,#play{display:none}
@@ -107,4 +106,45 @@ dialog form,#list{padding:28px}dialog h2{font-size:34px;padding-right:44px}.x{po
  .say [data-book]{display:none}
  .facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:minmax(0,1fr)}
  body{padding-bottom:72px}#dock{display:block;position:fixed;z-index:20;inset:auto 0 0;padding:10px 18px max(10px,env(safe-area-inset-bottom,0px));background:var(--fold)}#dock .btn{width:100%}
+}
+
+/* ---- touch: phones, tablets and narrow windows. The behaviour is in main.js under "touch" */
+#tip,#hint .t,#dots{display:none}
+@media(max-width:1020px),(hover:none) and (pointer:coarse){
+ #hint .m{display:none}#hint .t{display:inline}
+ button,a,summary{-webkit-tap-highlight-color:transparent}.btn,.line,#sw button{transition:background .2s,transform .25s cubic-bezier(.2,.7,.2,1)}.btn:active,.line:active,#sw button:active{transform:scale(.95)}
+ #hero{touch-action:pan-y}#scene img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+ .c{touch-action:pan-y}
+ .c:not(.on){transition:flex-basis .65s cubic-bezier(.6,0,.15,1),flex-grow .65s cubic-bezier(.6,0,.15,1),transform .3s cubic-bezier(.2,.7,.2,1)}.c:not(.on) .f{filter:brightness(.8)}
+ .c.hot{transform:translateY(-10px) scale(1.1);z-index:2;box-shadow:0 0 0 2px var(--gold)}.c.hot .f{filter:brightness(1.35)!important}
+ .c.on{transform:perspective(900px) rotateY(var(--ry,0deg));transition:flex-basis .65s cubic-bezier(.6,0,.15,1),flex-grow .65s cubic-bezier(.6,0,.15,1),transform .5s cubic-bezier(.2,.7,.2,1)}.c.drag,.c.drag .v{transition:none}
+ .c.on::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background:linear-gradient(105deg,#0000 36%,#6b573a 50%,#0000 64%) no-repeat;background-size:260% 100%;background-position:calc(100% - var(--gx,0%)) 0;opacity:0;transition:opacity .6s}.glint .c.on::after{opacity:1;transition-duration:.15s}
+ .bead{position:fixed;z-index:30;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold) 45%,#a06a16)}
+ #save[aria-pressed=true]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}@keyframes pop{40%{transform:scale(1.12)}}
+ .rv{opacity:0;translate:0 28px}.rv.in{opacity:1;translate:0 0;transition:opacity .7s,translate .8s cubic-bezier(.2,.7,.2,1)}
+ #order ol{position:relative;padding-left:36px}#order li{position:relative;border-color:#ffffff26}
+ #order ol::before,#order ol::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:repeating-linear-gradient(#ffffff40 0 9px,#0000 9px 15px)}
+ #order ol::after{background:repeating-linear-gradient(var(--gold) 0 9px,#0000 9px 15px);clip-path:inset(0 0 calc(100% - var(--p,0)*100%) 0)}
+ #order li::before{content:"";position:absolute;z-index:1;left:-34px;top:29px;width:17px;height:17px;border-radius:50%;background:var(--velvet);border:2px solid #ffffff70;transition:background .3s,border-color .3s,transform .5s cubic-bezier(.3,1.8,.5,1)}
+ #order li.sewn::before{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}#order h3{transition:color .4s}#order li.sewn h3{color:var(--gold)}
+}
+@media(hover:none) and (pointer:coarse){.btn:hover{background:var(--ivory)}.da .btn:hover{background:var(--velvet)}.c:not(.on):hover .f{filter:brightness(.8)}}
+@media(max-width:1020px){
+ #short{white-space:nowrap;flex:none}
+ /* the lit photo is the right-hand 1300 of the 2000px stage photo, so both are placed from the right */
+ #scene{container-type:size}#scene img{--ih:max(100cqh,48.5cqw);width:auto;height:var(--ih);object-fit:fill;right:calc((100cqw - var(--ih)*2.0619)*.21);transform:translate(var(--dx,0px),calc(var(--p,0)*44px)) scale(calc(1.06 + var(--p,0)*.08));transform-origin:calc(100% - var(--ih)*.6) 0}
+ #lamp{-webkit-mask-image:radial-gradient(circle 170px at var(--mx,0) var(--my,0),#000 12%,#0000 100%);mask-image:radial-gradient(circle 170px at var(--mx,0) var(--my,0),#000 12%,#0000 100%)}
+ #tip{display:block;position:absolute;left:max(4vw,18px);bottom:12px;font-size:14.5px;color:#ddd6ca;text-shadow:0 1px 6px #000;transition:opacity .4s;pointer-events:none}.used #tip{opacity:0}
+}
+@media(max-width:980px){.c.on{animation:pull .6s cubic-bezier(.2,.7,.2,1) backwards}@keyframes pull{from{opacity:.2;transform:translateY(46px) scale(.93)}}}
+@media(max-width:860px){
+ #days{transition:background-color .7s}#days[data-day="0"]{background:#f7dfab}#days[data-day="2"]{background:#f1cfc5}#days[data-day="3"]{background:#d8d5d2}
+ #days .top{margin-bottom:14px}
+ #dots{display:flex;gap:4px;margin-bottom:20px}#dots button{flex:1;min-height:48px;color:var(--mute);border-bottom:2px solid #0003;transition:border-color .3s,color .3s}#dots [aria-pressed=true]{color:var(--velvet);border-color:var(--velvet);font-weight:600}
+ #dg{--cw:min(74vw,380px);position:relative;display:flex;gap:16px;margin-inline:calc(50% - 50vw);padding-inline:calc((100vw - var(--cw))/2);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}#dg::-webkit-scrollbar{display:none}
+ #dg article{flex:none;width:var(--cw);scroll-snap-align:center;scroll-snap-stop:always}
+ #dg .im{transform:scale(calc(1 - max(var(--o,0),-1*var(--o,0))*.07))}#dg .im img,#dg .im:hover img{transition:none;transform:scale(1.16) translateX(calc(var(--o,0)*-6%))}
+}
+@media(max-width:760px){
+ dialog{width:100%;max-width:100%;margin:auto 0 0}dialog[open]{animation:sheet .45s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{animation:dim .3s}@keyframes sheet{from{transform:translateY(100%)}}@keyframes dim{from{opacity:0}}
 }
